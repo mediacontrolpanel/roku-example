@@ -19,8 +19,5 @@ input_support=1
 description=A channel that streams live media content.
 provider_name=MediaCP
 
-# Additional certification requirements
-supports_video_playback=1
-
 # Roku SceneGraph version
 rsg_version=1.3

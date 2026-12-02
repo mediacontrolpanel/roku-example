@@ -1,33 +1,30 @@
 sub Init()
-    print "==== Initializing MainScene ===="
-    
-    ' Set up video playback
     m.video = m.top.findNode("video")
-    
-    ' Check if video node is found
-    if m.video = invalid then
-        print "==== ERROR: Video node not found! ===="
-    else
-        print "==== Video node initialized successfully ===="
-        SetupVideoContent()
-    end if
-    
-    ' Signal app launch complete
-    m.top.signalBeacon("AppLaunchComplete")
+    m.video.observeField("state", "onVideoState")
+    m.video.setFocus(true)   ' keep focus on Video during full-screen playback
 end sub
 
-sub SetupVideoContent()
-    videoContent = CreateObject("roSGNode", "ContentNode")
-    videoContent.streamFormat = "hls"
-    videoContent.url = "https://cdn.mycloudstream.io/hls/live/broadcast/viducc7f/index.m3u8"
-    videoContent.title = "MediaCP Example"
-    
-    if m.video <> invalid then
-        m.video.content = videoContent
-        m.video.control = "play"
-        print "==== Video playback started ===="
-    else
-        print "==== ERROR: Video node is invalid! Cannot set content or start playback."
+' Called from Main via callFunc. Safe to call repeatedly.
+sub playLive()
+    state = m.video.state
+    if state = "playing" or state = "buffering"
+        print "==== Already playing, not restarting ===="
+        return
     end if
+
+    content = CreateObject("roSGNode", "ContentNode")
+    content.streamFormat = "hls"
+    content.url = "https://cdn.mycloudstream.io/hls/live/broadcast/viducc7f/index.m3u8"
+    content.title = "MediaCP Live Stream"
+    content.live = true
+
+    m.video.content = content
+    m.video.control = "play"
 end sub
 
+sub onVideoState()
+    print "==== Video state: "; m.video.state
+    if m.video.state = "error"
+        print "==== Video error: "; m.video.errorCode; " "; m.video.errorMsg
+    end if
+end sub

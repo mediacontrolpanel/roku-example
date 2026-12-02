@@ -1,7 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <component name="MainScene" extends="Scene">
     <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
     <interface>
-        <field id="inputMessage" type="node" alwaysNotify="true" onChange="onInputMessage" />
+        <function name="playLive" />
     </interface>
     <children>
         <Video
@@ -9,9 +10,7 @@
             width="1280"
             height="720"
             translation="[0,0]"
-            visible="true"
             enableUI="false"
         />
     </children>
 </component>
-
